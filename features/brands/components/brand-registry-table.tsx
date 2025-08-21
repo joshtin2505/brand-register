@@ -1,9 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-
-import type { BrandRecord } from "@/app/(app)/services/brand-reg/page";
-import { EditBrandModal } from "@/components/edit-brand-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,21 +27,23 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
+import { BrandEditModal } from "./brand-edit-modal";
+import { BrandModalSkeleton } from "./brand-modal-skeleton";
+import { DeleteBrandModal } from "./brand-delete-modal";
+import { Brand, PaginationState } from "../types";
 
 interface BrandRegistryTableProps {
-  brands: BrandRecord[];
-  onUpdate: (id: number, updatedBrand: Partial<BrandRecord>) => void;
+  brands: Brand[];
+  onUpdate: (id: number, updatedBrand: Partial<Brand>) => void;
   onDelete: (id: number) => void;
-  pagination?: {
-    page: number;
-    pageSize: number;
-    total: number;
-    totalPages: number;
-  };
+  pagination?: PaginationState;
   onPageChange?: (page: number) => void;
   onPageSizeChange?: (pageSize: number) => void;
 }
 
+/**
+ * Componente que muestra una tabla de registros de marcas con paginación
+ */
 export function BrandRegistryTable({
   brands,
   onUpdate,
@@ -58,12 +57,11 @@ export function BrandRegistryTable({
   onPageChange,
   onPageSizeChange,
 }: BrandRegistryTableProps) {
-  const [editingBrand, setEditingBrand] = useState<BrandRecord | null>(null);
+  const [editingBrand, setEditingBrand] = useState<Brand | null>(null);
 
   // Usar los valores de paginación desde props o valores por defecto si no se proveen
   const currentPage = pagination.page;
   const itemsPerPage = pagination.pageSize;
-  // const totalItems = pagination.total;
   const totalPages =
     pagination.totalPages || Math.ceil(brands.length / itemsPerPage);
 
@@ -73,6 +71,10 @@ export function BrandRegistryTable({
       onPageChange(Math.max(1, Math.min(page, totalPages)));
     }
   };
+
+  /**
+   * Devuelve la clase CSS para el color del estado de la marca
+   */
   const getStatusColor = (estado: string) => {
     switch (estado) {
       case "Activo":
@@ -86,21 +88,50 @@ export function BrandRegistryTable({
     }
   };
 
-  const handleEdit = (brand: BrandRecord) => {
-    setEditingBrand(brand);
-  };
+  /**
+   * Manejador para editar una marca
+   */
+  // const handleEdit = (brand: Brand) => {
+  //   setEditingBrand(brand);
+  // };
 
-  const handleUpdate = (updatedBrand: Omit<BrandRecord, "id">) => {
+  /**
+   * Manejador para actualizar una marca
+   */
+  const handleUpdate = (updatedBrand: Omit<Brand, "id">) => {
     if (editingBrand) {
       onUpdate(editingBrand.id, updatedBrand);
       setEditingBrand(null);
     }
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm("¿Estás seguro de que deseas eliminar este registro?")) {
-      onDelete(id);
+  // State para los modales de edición y eliminación
+  const [isModalLoading, setIsModalLoading] = useState(false);
+  const [deletingBrand, setDeletingBrand] = useState<Brand | null>(null);
+
+  /**
+   * Manejador para mostrar el modal de eliminación
+   */
+  const handleDeleteClick = (brand: Brand) => {
+    setDeletingBrand(brand);
+  };
+
+  /**
+   * Manejador para confirmar la eliminación de una marca
+   */
+  const handleDeleteConfirm = () => {
+    if (deletingBrand) {
+      onDelete(deletingBrand.id);
+      setDeletingBrand(null);
     }
+  };
+
+  // Versión modificada del handleUpdate que muestra el skeleton mientras se procesa
+  const handleEditWithLoading = (brand: Brand) => {
+    setEditingBrand(brand);
+    setIsModalLoading(true);
+    // Simular un pequeño retraso para mostrar el skeleton (opcional)
+    setTimeout(() => setIsModalLoading(false), 500);
   };
 
   return (
@@ -163,7 +194,7 @@ export function BrandRegistryTable({
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => handleEdit(brand)}
+                        onClick={() => handleEditWithLoading(brand)}
                         className=" hover:bg-accent hover:text-accent-foreground"
                       >
                         <Pencil className="w-4 h-4 mr-1" />
@@ -172,7 +203,7 @@ export function BrandRegistryTable({
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => handleDelete(brand.id)}
+                        onClick={() => handleDeleteClick(brand)}
                         className="text-destructive hover:bg-destructive/10 hover:border-destructive hover:text-destructive-foreground "
                       >
                         <Trash2 className="w-4 h-4 mr-1" />
@@ -256,12 +287,25 @@ export function BrandRegistryTable({
         </div>
       </div>
 
-      {editingBrand && (
-        <EditBrandModal
-          brand={editingBrand}
-          isOpen={!!editingBrand}
-          onClose={() => setEditingBrand(null)}
-          onSubmit={handleUpdate}
+      {editingBrand &&
+        (isModalLoading ? (
+          <BrandModalSkeleton isOpen={true} />
+        ) : (
+          <BrandEditModal
+            brand={editingBrand}
+            isOpen={!!editingBrand}
+            onClose={() => setEditingBrand(null)}
+            onSubmit={handleUpdate}
+          />
+        ))}
+
+      {/* Modal de confirmación para eliminar */}
+      {deletingBrand && (
+        <DeleteBrandModal
+          brand={deletingBrand}
+          isOpen={!!deletingBrand}
+          onConfirm={handleDeleteConfirm}
+          onCancel={() => setDeletingBrand(null)}
         />
       )}
     </>

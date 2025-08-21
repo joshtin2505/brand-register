@@ -1,47 +1,64 @@
-"use client"
+"use client";
 
-import type React from "react"
+import { useState, useEffect } from "react";
+import { Brand } from "../types";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-import { useState, useEffect } from "react"
-import type { BrandRecord } from "@/app/page"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-
-interface EditBrandModalProps {
-  brand: BrandRecord
-  isOpen: boolean
-  onClose: () => void
-  onSubmit: (brand: Omit<BrandRecord, "id">) => void
+interface BrandEditModalProps {
+  brand: Brand;
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (brand: Omit<Brand, "id">) => void;
 }
 
-export function EditBrandModal({ brand, isOpen, onClose, onSubmit }: EditBrandModalProps) {
+/**
+ * Modal para editar una marca existente
+ */
+export function BrandEditModal({
+  brand,
+  isOpen,
+  onClose,
+  onSubmit,
+}: BrandEditModalProps) {
   const [formData, setFormData] = useState({
     marca: brand.marca,
     titular: brand.titular,
     estado: brand.estado,
-  })
+  });
 
   useEffect(() => {
     setFormData({
       marca: brand.marca,
       titular: brand.titular,
       estado: brand.estado,
-    })
-  }, [brand])
+    });
+  }, [brand]);
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    onSubmit(formData)
-  }
+    e.preventDefault();
+    onSubmit(formData);
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-center bg-accent text-accent-foreground py-3 -mx-6 -mt-6 mb-6 font-montserrat">
+          <DialogTitle className="text-center">
             Editar Registro de Marca
           </DialogTitle>
         </DialogHeader>
@@ -54,7 +71,9 @@ export function EditBrandModal({ brand, isOpen, onClose, onSubmit }: EditBrandMo
             <Input
               id="edit-marca"
               value={formData.marca}
-              onChange={(e) => setFormData({ ...formData, marca: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, marca: e.target.value })
+              }
               placeholder="Ingrese el nombre de la marca"
               className="mt-2"
               required
@@ -68,7 +87,9 @@ export function EditBrandModal({ brand, isOpen, onClose, onSubmit }: EditBrandMo
             <Input
               id="edit-titular"
               value={formData.titular}
-              onChange={(e) => setFormData({ ...formData, titular: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, titular: e.target.value })
+              }
               placeholder="Ingrese el nombre del titular"
               className="mt-2"
               required
@@ -81,7 +102,9 @@ export function EditBrandModal({ brand, isOpen, onClose, onSubmit }: EditBrandMo
             </Label>
             <Select
               value={formData.estado}
-              onValueChange={(value: BrandRecord["estado"]) => setFormData({ ...formData, estado: value })}
+              onValueChange={(value: Brand["estado"]) =>
+                setFormData({ ...formData, estado: value })
+              }
             >
               <SelectTrigger className="mt-2">
                 <SelectValue />
@@ -98,12 +121,12 @@ export function EditBrandModal({ brand, isOpen, onClose, onSubmit }: EditBrandMo
             <Button type="button" variant="outline" onClick={onClose}>
               Cancelar
             </Button>
-            <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button type="submit" className="">
               Actualizar
             </Button>
           </div>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

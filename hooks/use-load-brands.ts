@@ -1,11 +1,11 @@
-import { BrandRecord } from "@/app/(app)/services/brand-reg/page";
 import { getBrands } from "@/app/actions/brand-actions";
+import { Brand } from "@/types";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function useLoadBrands() {
   const [isLoading, setIsLoading] = useState(false);
-  const [brands, setBrands] = useState<BrandRecord[]>([]);
+  const [brands, setBrands] = useState<Brand[]>([]);
   const [pagination, setPagination] = useState({
     page: 1,
     pageSize: 5,

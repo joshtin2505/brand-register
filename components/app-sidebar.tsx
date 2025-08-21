@@ -72,8 +72,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 src="/signalogo.webp"
                 alt="Brand Logo"
                 className="h-8 w-auto"
-                width={100}
-                height={100}
+                width={400}
+                height={400}
               />
             </a>
           </SidebarMenuItem>

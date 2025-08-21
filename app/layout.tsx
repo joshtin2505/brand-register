@@ -30,8 +30,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${montserrat.variable} ${openSans.variable}`}>
-      <body className="font-sans antialiased">
+    <html
+      lang="es"
+      className={`${montserrat.variable} ${openSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="icon" href="/favicon.png"></link>
+      </head>
+      <body className="font-sans antialiased relative">
         <Providers>{children}</Providers>
       </body>
     </html>

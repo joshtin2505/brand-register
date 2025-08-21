@@ -1,6 +1,6 @@
 "use client";
 
-import type { BrandRecord } from "@/app/(app)/services/brand-reg/page";
+import { Brand } from "../types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -29,22 +29,25 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
-interface CreateBrandModalProps {
+interface BrandCreateModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (brand: Omit<BrandRecord, "id">) => void;
+  onSubmit: (brand: Omit<Brand, "id">) => void;
 }
 
-export function CreateBrandModal({
+/**
+ * Modal para crear una nueva marca con un proceso de pasos
+ */
+export function BrandCreateModal({
   isOpen,
   onClose,
   onSubmit,
-}: CreateBrandModalProps) {
+}: BrandCreateModalProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     marca: "",
     titular: "",
-    estado: "Pendiente" as BrandRecord["estado"],
+    estado: "Pendiente" as Brand["estado"],
   });
 
   const steps = [
@@ -84,7 +87,7 @@ export function CreateBrandModal({
           <DialogTitle className="text-center">Registro de Marca</DialogTitle>
         </DialogHeader>
 
-        {/* Nuevo Stepper visual */}
+        {/* Stepper visual */}
         <Stepper
           value={currentStep}
           onValueChange={setCurrentStep}
@@ -155,7 +158,7 @@ export function CreateBrandModal({
                       </Label>
                       <Select
                         value={formData.estado}
-                        onValueChange={(value: BrandRecord["estado"]) =>
+                        onValueChange={(value: Brand["estado"]) =>
                           setFormData({ ...formData, estado: value })
                         }
                       >

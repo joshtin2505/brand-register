@@ -1,13 +1,13 @@
 "use client";
 
 import {
-  IconCreditCard,
   IconDotsVertical,
   IconLogout,
   IconNotification,
   IconUserCircle,
 } from "@tabler/icons-react";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -84,14 +84,13 @@ export function NavUser({
                 <IconUserCircle className="text-foreground" />
                 Cuenta
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <IconCreditCard className="text-foreground" />
-                Facturación
-              </DropdownMenuItem>
+
               <DropdownMenuItem>
                 <IconNotification className="text-foreground" />
                 Notificaciones
               </DropdownMenuItem>
+
+              <ThemeToggle />
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>

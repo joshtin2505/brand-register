@@ -1,6 +1,9 @@
 "use client";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { IconBrandGithub } from "@tabler/icons-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -9,7 +12,14 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "./ui/breadcrumb";
-import { usePathname } from "next/navigation";
+import { Button } from "./ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
+import { TextShimmer } from "./ui/text-shimmer";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -60,6 +70,27 @@ export function SiteHeader() {
         <Breadcrumb>
           <BreadcrumbList>{breadcrumbItems}</BreadcrumbList>
         </Breadcrumb>
+      </div>
+      <div className="ml-auto mr-3 flex items-center">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="rounded-full flex items-center gap-2 p-1 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            >
+              <TextShimmer>Aqui el codigo!</TextShimmer>
+              <IconBrandGithub size={32} />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild>
+              <Link href="/frontend">Frontend</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/backend">Backend</Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

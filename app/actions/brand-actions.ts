@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import apiClient from "@/lib/apiClient";
+import apiClient from "@/lib/api-client";
 import { Brand, ApiBrand } from "@/lib/types";
 import { adaptBrandFromApi, adaptBrandToApi } from "@/lib/api-helpers";
 
