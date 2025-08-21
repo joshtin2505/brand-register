@@ -84,10 +84,17 @@ export function SiteHeader() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild>
-              <Link href="/frontend">Frontend</Link>
+              <Link href="https://github.com/joshtin2505/brand-register">
+                Frontend
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link href="/backend">Backend</Link>
+              <Link
+                href="https://github.com/joshtin2505/brand-reg-backend"
+                target="_blank"
+              >
+                Backend
+              </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
